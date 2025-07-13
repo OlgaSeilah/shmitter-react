@@ -1,11 +1,11 @@
 import React from 'react';
 import Avatar from "./Avatar.jsx";
 
-const Navigation = ({user, changeAvatar}) => {
+const Navigation = () => {
     return (
         <div className="nav">
             Navigation
-            <Avatar user={user} size={'small'} changeAvatar={changeAvatar}/>
+            <Avatar size={'small'}/>
         </div>
     );
 };

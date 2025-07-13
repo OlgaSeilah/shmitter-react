@@ -2,6 +2,7 @@ import Navigation from "./components/Navigation.jsx";
 import Body from "./components/Body.jsx";
 import './App.css'
 import {useState} from "react";
+import {ShmitterContext} from "./utils/context.js";
 
 function App() {
     const [user, setUser] = useState(
@@ -20,17 +21,19 @@ function App() {
     //     })// если сеттер для измен-я стейта использ-т предыдущее состояние, то нужно использовать коллбэк
     // }
     const changeAvatar = url => {
-        setUser( prevState => ({
+        setUser(prevState => ({
             ...prevState, avatar: url || prevState.avatar
         }));
     }
 
-  return (
-      <div className="app">
-          <Navigation user={user} changeAvatar={changeAvatar} />
-          <Body user={user} stats={stats} changeAvatar={changeAvatar} />
-      </div>
-  )
+    return (
+        <div className="app">
+            <ShmitterContext value={{user, stats, changeAvatar}}>
+                <Navigation />
+                <Body/>
+            </ShmitterContext>
+        </div>
+    )
 }
 
 export default App

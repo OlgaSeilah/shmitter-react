@@ -1,11 +1,14 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import Avatar from "./Avatar.jsx";
+import {ShmitterContext} from "../utils/context.js";
 
-const Stats = ({user, stats, changeAvatar}) => {
+const Stats = () => {
+    const {user, stats} = useContext(ShmitterContext);
+
     return (
         <div className="user-stats">
             <div>
-                <Avatar user={user} changeAvatar={changeAvatar}/>
+                <Avatar/>
                 {user.name}
             </div>
             <div className={'stats'}>
