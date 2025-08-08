@@ -13,12 +13,18 @@ export const changeName = (name) => ({
     payload: name
 })
 
-export const increaseFriendsNumber = (friendsNumber) => ({
+export const increaseFriendsNumber = (friendsType, delta) => ({
     type: INCREASE_FRIENDS_NUMBER,
-    payload: friendsNumber
+    payload: {
+        friendsType: friendsType,
+        delta: delta
+    }
 })
 
-export const decreaseFriendsNumber = (friendsNumber) => ({
+export const decreaseFriendsNumber = (friendsType, delta) => ({
     type: DECREASE_FRIENDS_NUMBER,
-    payload: friendsNumber
+    payload: {
+        friendsType: friendsType,
+        delta: delta
+    }
 })

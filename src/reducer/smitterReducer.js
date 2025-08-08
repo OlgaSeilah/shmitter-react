@@ -18,10 +18,20 @@ export const shmitterReducer = (state, action) => {
             return {...state, user: {...state.user, avatar: action.payload || state.user.avatar}};
         case CHANGE_NAME:
             return {...state, user: {...state.user, name: action.payload || state.user.name}};
-        case INCREASE_FRIENDS_NUMBER:
-            return {...state, stats: {...state.stats, followers: action.payload || state.user.followers}} //todo   state.user.followers лишнее?
-        case DECREASE_FRIENDS_NUMBER:
-            return {...state, stats: {...state.stats, followers: action.payload || state.user.followers}}
+        case INCREASE_FRIENDS_NUMBER: {
+            const {friendsType, delta} = action.payload;
+            return {...state, stats: {...state.stats, [friendsType]: state.stats[friendsType] + delta}};
+        }
+        case DECREASE_FRIENDS_NUMBER: {
+            const {friendsType, delta} = action.payload;
+            return {
+                ...state, stats: {
+                    ...state.stats, [friendsType]:
+                        (state.stats[friendsType] - delta >= 0 ? state.stats[friendsType] - delta : 0)
+                }
+            };
+        }
+
         default:
             return state;
     }
