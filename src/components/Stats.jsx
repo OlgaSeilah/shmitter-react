@@ -1,7 +1,7 @@
 import React from 'react';
 import Avatar from "./Avatar.jsx";
 import {useDispatch, useSelector} from "react-redux";
-import {decreaseFriendsNumber, increaseFriendsNumber} from "../actions/userActions.js";
+import {decreaseFriendsNumber, increaseFriendsNumber} from "../features/friends/statsSlice.js";
 
 const Stats = () => {
 
@@ -18,21 +18,21 @@ const Stats = () => {
             </div>
             <div className={'stats'}>
                 <div
-                onClick={() => {
-                    dispatch(increaseFriendsNumber("followers", 1))
-                }}
-                onContextMenu={e => {
-                    e.preventDefault();
-                    dispatch((decreaseFriendsNumber("followers", 1)))
-                }}> Followers: {followers} </div>
+                    onClick={() => {
+                        dispatch(increaseFriendsNumber({friendsType: "followers", delta: 1}))
+                    }}
+                    onContextMenu={e => {
+                        e.preventDefault();
+                        dispatch((decreaseFriendsNumber({friendsType: "followers", delta: 1})))
+                    }}> Followers: {followers} </div>
                 <div
-                onClick={() => {
-                    dispatch(increaseFriendsNumber("following", 1))
-                }}
-                onContextMenu={e => {
-                    e.preventDefault();
-                    dispatch((decreaseFriendsNumber("following", 1)))
-                }}> Following: {following} </div>
+                    onClick={() => {
+                        dispatch(increaseFriendsNumber({friendsType: "following", delta: 1}))
+                    }}
+                    onContextMenu={e => {
+                        e.preventDefault();
+                        dispatch((decreaseFriendsNumber({friendsType: "following", delta: 1})))
+                    }}> Following: {following} </div>
             </div>
         </div>
     );
